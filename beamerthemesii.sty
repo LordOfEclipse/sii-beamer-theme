@@ -1,0 +1,421 @@
+% Beamer theme for the Shanghai Innovation Institute.
+%
+% Original template by Federico Zenith, federico.zenith@sintef.no.
+% Derived (through several iterations) from Håvard Berland's
+% beamerthementnu class.
+%
+%
+% This program is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+\ProvidesPackage{beamerthemesii}[2026/06/01]
+
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% Force 16:9 aspect ratio
+\RequirePackage{geometry}
+\geometry{paperwidth=16cm,paperheight=9cm}
+
+% Caladea is a Cambria clone, Carlito a Calibri clone
+\RequirePackage{caladea,carlito}
+\renewcommand{\familydefault}{\sfdefault}
+
+\RequirePackage{graphicx,siicolor}
+
+% No navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\@footlineauthor}{\insertauthor \enspace$\vert$\enspace}
+\newcommand{\@footlinepayoff}{\@footlineauthor\inserttitle}
+\newcommand{\footlinepayoff}[1]{\renewcommand{\@footlinepayoff}{#1}}
+% Define footline content
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\textwidth,ht=5mm,dp=3mm,rightskip=1cm,leftskip=1cm]{footline}
+  \insertframenumber/\inserttotalframenumber
+  \ifstrempty{\@footlinepayoff}{}{%
+    \usebeamerfont{footline}\hfill\@footlinepayoff
+  }
+  \end{beamercolorbox}
+}
+
+% Set footline AND coordinate blocks with it
+\newcommand{\footlinecolor}[1]{% if #1 is empty, makes footline transparent
+  \ifstrempty{#1}{%
+    \footlinepayoff{}
+    \setbeamercolor{footline}{fg=darkgray, bg=}
+    \setbeamercolor{block title}{fg=white,bg=maincolor}
+    \setbeamercolor{block body}{fg=white,bg=maincolor}
+  }{
+    \footlinepayoff{\@footlineauthor\inserttitle}
+    \setbeamercolor{footline}{fg=white,bg=#1}
+    \setbeamercolor{block title}{fg=white,bg=#1}
+    \setbeamercolor{block body}{fg=white,bg=#1}
+  }%
+}
+\footlinecolor{} % Default: no footline
+
+\pgfdeclareimage[width=0.24\paperwidth]{logo}{assets/SIIlogo_blue}
+\pgfdeclareimage[width=0.24\paperwidth]{whitelogo}{assets/SIIlogo}
+\newcommand{\@logo}{logo}
+
+% Set colours
+% NOTE! Beamer colors should be set in the preamble. It often works fine in the 
+%       document itself, but NOT for normal text foreground.
+%       \themecolor should only be called from the preamble.
+\newcommand{\themecolor}[1]{
+	\ifstrequal{#1}{main}{%
+        \setbeamercolor{footline}{fg=white}
+		\setbeamercolor{normal text}{fg=white,bg=maincolor}
+		\setbeamercolor{structure}{fg=white}
+		\renewcommand{\@logo}{whitelogo}
+		\setbeamercolor{block title}{fg=maincolor,bg=siigrey}
+		\setbeamercolor{block body}{fg=darkgray,bg=siigrey}
+	}{%
+        \setbeamercolor{footline}{fg=darkgray}
+		\setbeamercolor{normal text}{fg=darkgray,bg=white}
+		\setbeamercolor{structure}{fg=maincolor}
+		\renewcommand{\@logo}{logo}
+		\setbeamercolor{block title}{fg=white,bg=maincolor}
+		\setbeamercolor{block body}{fg=darkgray,bg=siigrey}
+	}
+}
+\themecolor{white} % Default: white theme
+
+\setbeamercolor{title}{fg=maincolor,bg=white}
+\setbeamercolor{alerted text}{fg=siired}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{date}{fg=black}
+
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries,size=\small}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{framesubtitle}{series=\mdseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{block title}{series=\centering\bfseries}
+
+\setbeamercolor{takeaway}{fg=maincolor,bg=siilightblue}
+
+% Code to get prettier boxes
+\setbeamertemplate{blocks}[rounded]
+
+% Bullets in several levels
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textemdash}
+\setbeamertemplate{itemize subsubitem}{\ensuremath{\circ}}
+
+\newenvironment{colorblock}[3][white]{%
+	\begingroup
+	\setbeamercolor{block title}{fg=#1,bg=#2}
+	\setbeamercolor{block body} {fg=#1,bg=#2}
+	\begin{block}{#3}
+	}{%
+	\end{block}
+	\endgroup
+}
+
+\newcommand{\takeaway}[1]{%
+  \begin{beamercolorbox}[wd=\textwidth,sep=3pt,leftskip=4pt,rightskip=4pt]{takeaway}
+    \scriptsize\bfseries #1
+  \end{beamercolorbox}%
+}
+
+\newcommand{\tagbox}[2]{%
+  \tikz[baseline=-0.6ex]\node[
+    rounded corners=2pt,
+    fill=#1,
+    text=white,
+    inner xsep=4pt,
+    inner ysep=2.4pt,
+    font=\tiny\bfseries
+  ]{#2};%
+}
+
+\tikzset{
+  siiflowbox/.style={
+    rounded corners=2pt,
+    draw=maincolor,
+    line width=0.8pt,
+    fill=siilightblue,
+    minimum height=9mm,
+    align=center,
+    inner sep=4pt,
+    font=\scriptsize\bfseries
+  },
+  siiaccentbox/.style={
+    rounded corners=2pt,
+    draw=siiaccent,
+    line width=0.8pt,
+    fill=siiaccent!18,
+    minimum height=8mm,
+    align=center,
+    inner sep=3pt,
+    font=\scriptsize\bfseries
+  },
+  siiflowarrow/.style={-{Stealth[length=2.4mm]},line width=0.9pt,draw=maincolor}
+}
+
+% Put the logo in each slide's top left area
+\setbeamertemplate{headline}{\hspace{0.04\textwidth}\pgfuseimage{\@logo}}
+
+% Define frame title and subtitle layout
+\setbeamertemplate{frametitle}{%
+  \vspace*{-3.5ex}
+  \begin{beamercolorbox}[leftskip=4.7cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\\
+    \usebeamerfont{framesubtitle}\insertframesubtitle
+  \end{beamercolorbox}
+}
+
+\def\@courseLabel{}
+\def\@IDnumber{}
+
+\newcommand{\course}[1]{\def\@courseLabel{#1}}
+\newcommand{\IDnumber}[1]{\def\@IDnumber{#1}}
+
+% Define the title page
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,text=maincolor,align=left,
+      text width=0.72\paperwidth,
+      font=\fontsize{23}{27}\selectfont\bfseries]
+      at ([xshift=10mm,yshift=12mm]current page.west)
+      {\inserttitle};
+
+    \node[anchor=west,text=maincolor!76,align=left,
+      text width=0.66\paperwidth,
+      font=\fontsize{13}{16}\selectfont\bfseries]
+      at ([xshift=10mm,yshift=0mm]current page.west)
+      {\insertsubtitle};
+
+    \node[anchor=west,text=siired,align=left,
+      text width=0.66\paperwidth,
+      font=\fontsize{10}{12}\selectfont\bfseries]
+      at ([xshift=10mm,yshift=-11mm]current page.west)
+      {\@courseLabel};
+
+    \node[anchor=west,text=black,align=left,
+      text width=0.66\paperwidth,
+      font=\fontsize{9}{11}\selectfont]
+      at ([xshift=10mm,yshift=-24mm]current page.west)
+      {\textbf{\insertauthor}\ifdefempty{\@IDnumber}{}{\enspace(\@IDnumber)}};
+
+    \node[anchor=west,text=black!72,align=left,
+      text width=0.66\paperwidth,
+      font=\fontsize{8}{10}\selectfont]
+      at ([xshift=10mm,yshift=-29mm]current page.west)
+      {\insertdate};
+  \end{tikzpicture}%
+}
+
+% Define slide splitting dimensions (e.g. title and chapter slides)
+\newcommand{\TikzSplitSlide}[1]{%
+  \rule{0.56\paperwidth}{0pt}%
+  \begin{tikzpicture}
+    \clip (-0.1\paperwidth,-0.5\paperheight) -- 
+          ( 0.5\paperwidth,-0.5\paperheight) -- 
+          ( 0.5\paperwidth, 0.5\paperheight) -- 
+          ( 0.1\paperwidth, 0.5\paperheight) -- cycle; 
+    \node at (0.2\paperwidth,0) {%
+      \includegraphics[height=\paperheight]{#1}%
+    };
+  \end{tikzpicture}
+}
+
+\newbool{splittitle}
+\newcommand{\@TitleBackground}{}
+\newcommand{\titlebackground}{\@ifstar{\SplitBackground}{\FullBackground}}
+\newcommand{\FullBackground}[1]{\renewcommand{\@TitleBackground}{#1}}
+\newcommand{\SplitBackground}[1]{%
+	\booltrue{splittitle}%
+	\renewcommand{\@TitleBackground}{#1}%
+}
+
+% Overwrite the maketitle command for the title page
+\renewcommand{\maketitle}{
+\begingroup
+  % The branded title background already contains the institute logo.
+  \setbeamertemplate{headline}{}
+  \ifdefempty{\@TitleBackground}{}{% Skip if \@TitleBackground is empty
+    \setbeamertemplate{background}{%
+      \ifbool{splittitle}{%
+        \TikzSplitSlide{\@TitleBackground}
+      }{% Normal, full-screen background
+        \includegraphics[height=\paperheight]{\@TitleBackground}
+      }
+    }
+  }
+  \begin{frame}%
+  \titlepage%
+  \end{frame}%
+\endgroup
+}
+
+\makeatletter
+    \newenvironment{withoutheadline}{
+        \setbeamertemplate{headline}[default]
+        \def\beamer@entrycode{\vspace*{-\headheight}}
+    }{}
+\makeatother
+
+% Define chapter environment
+\newenvironment{chapter}[3][]{% Args: image (optional), color, frame title
+  \begingroup
+  \themecolor{main}
+  \setbeamertemplate{footline}{}
+  \ifstrempty{#2}{
+    \setbeamercolor{frametitle}{fg=white}
+    \setbeamercolor{normal text}{fg=white,bg=maincolor}
+  }{
+    \setbeamercolor{frametitle}{fg=white}
+    \setbeamercolor{normal text}{fg=white,bg=#2}
+  }
+  \ifstrempty{#1}{}{\setbeamertemplate{background}{\TikzSplitSlide{#1}}}
+  \setbeamertemplate{frametitle}{%
+    \vspace*{8ex}
+    \begin{beamercolorbox}[wd=0.45\textwidth]{frametitle}
+      \usebeamerfont{frametitle}\insertframetitle\\
+      \usebeamerfont{framesubtitle}\insertframesubtitle
+    \end{beamercolorbox}
+  }
+  \begin{frame}{#3}
+  \hspace*{0.05\textwidth}%
+  \minipage{0.35\textwidth}%
+  \usebeamercolor[fg]{normal text}%
+}{%
+  \endminipage
+  \end{frame}
+  \endgroup
+}
+
+% Define sidepic environment
+\newenvironment{sidepic}[2]{% Args: image, frame title
+  \begingroup
+  \setbeamertemplate{background}{%
+  \hspace*{0.6\paperwidth}%
+  \includegraphics[height=\paperheight]{#1}%
+  }
+  \setbeamertemplate{frametitle}{% Same as normal, but with right skip
+    \vspace*{-3.5ex}
+    \begin{beamercolorbox}[leftskip=4.7cm,rightskip=0.4\textwidth]{frametitle}%
+      \usebeamerfont{frametitle}\insertframetitle\\
+      \usebeamerfont{framesubtitle}\insertframesubtitle
+    \end{beamercolorbox}
+  }
+  \begin{frame}{#2}
+  \minipage{0.6\textwidth}%
+}{%
+  \endminipage
+  \end{frame}
+  \endgroup
+}
+
+% Define backmatter
+\newcommand{\backmatter}[1][]{
+\begingroup
+  \themecolor{main}
+  \begin{frame}[c]
+    \centering
+    \begin{minipage}{\textwidth}
+      \usebeamercolor[fg]{normal text}
+      \centering
+      \ifstrequal{#1}{notitle}{}{
+        \Huge \inserttitle
+        \vspace{5mm}
+      }
+      \Large \textsl{\\谢谢！}
+    \end{minipage}
+  \end{frame}
+\endgroup
+}
+
+% Define sectioning and table of contents
+\newcommand{\SiiTocBackground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[siilightblue]
+      ([xshift=-0.24\paperwidth]current page.north east)
+      rectangle (current page.south east);
+    \fill[siiaccent,opacity=0.12]
+      ([xshift=-0.03\paperwidth,yshift=-0.10\paperheight]current page.north east)
+      circle (0.17\paperwidth);
+    \fill[siigreen,opacity=0.10]
+      ([xshift=-0.05\paperwidth,yshift=0.03\paperheight]current page.south east)
+      circle (0.14\paperwidth);
+    \node[anchor=south east,text=maincolor,opacity=0.13,
+      font=\fontsize{24}{26}\selectfont\bfseries]
+      at ([xshift=-0.025\paperwidth,yshift=0.20\paperheight]current page.south east)
+      {CONTENTS};
+  \end{tikzpicture}%
+}
+
+\newcommand{\SiiTocEntry}{%
+  \leavevmode
+  \tikz[baseline=-0.65ex]\node[circle,fill=maincolor,text=white,
+    minimum size=4.8mm,inner sep=0pt,font=\scriptsize\bfseries]
+    {\inserttocsectionnumber};%
+  \hspace{0.75em}\inserttocsection\par\vspace{0.7em}%
+}
+
+\newcommand{\SiiTocEntryShaded}{%
+  \leavevmode
+  \tikz[baseline=-0.65ex]\node[circle,fill=siigrey,text=maincolor,
+    minimum size=4.8mm,inner sep=0pt,font=\scriptsize\bfseries]
+    {\inserttocsectionnumber};%
+  \hspace{0.75em}{\color{maincolor!42}\inserttocsection}\par\vspace{0.7em}%
+}
+
+\newcommand{\SiiTocPage}[2][]{%
+  \begingroup
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{background}{\SiiTocBackground}
+  \setbeamertemplate{section in toc}{\SiiTocEntry}
+  \setbeamertemplate{section in toc shaded}{\SiiTocEntryShaded}
+  \begin{frame}[t]
+    \vspace*{0.1cm}
+    \includegraphics[width=0.22\paperwidth]{assets/SIIlogo_blue}
+
+    \vspace{0.45cm}
+    \begin{minipage}{0.64\textwidth}
+      {\color{maincolor}\fontsize{23}{27}\selectfont\bfseries 目录}
+
+      \vspace{0.05cm}
+      {\color{maincolor!62}\small
+        \ifstrempty{#2}{演示内容概览}{当前章节：#2}}
+
+      \vspace{0.14cm}
+      {\color{maincolor}\rule{0.56\textwidth}{1.1pt}}
+
+      \vspace{0.48cm}
+      \ifstrempty{#1}{\tableofcontents}{\tableofcontents[#1]}
+    \end{minipage}
+  \end{frame}
+  \endgroup
+}
+
+\newcommand{\overviewpage}{\SiiTocPage{}}
+
+\AtBeginSection[]
+{
+  \SiiTocPage[currentsection]{\insertsection}
+}
+
+% automate subtitle of each frame
+\makeatletter
+    \pretocmd\beamer@checkframetitle{\framesubtitle{\thesection \, \secname}}
+\makeatother
+
+% avoid numbering of frames that are breaked into multiply slides
+\setbeamertemplate{frametitle continuation}{}
