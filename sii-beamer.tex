@@ -6,17 +6,22 @@
 \usepackage{colortbl}
 \usepackage{graphicx}
 \usepackage{xeCJK}
+
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+
 \usefonttheme[onlymath]{serif}
 \usetheme{sii}
 
 \titlebackground{assets/sii-background}
 \footlinecolor{maincolor}
-\footlinepayoff{Shanghai Innovation Institute \enspace$\vert$\enspace Beamer Theme}
+\footlinepayoff{Shanghai Innovation Institute}
 
 \title{创智学院 Beamer 模板}
 \subtitle{面向学术报告、课程展示与组会汇报的 16:9 演示文稿}
 \course{Academic Presentation Template}
-\author{报告人姓名}
+\author{胡东南}
 \date{\today}
 
 \begin{document}
@@ -25,208 +30,16 @@
 
 \overviewpage
 
-\section{视觉风格}
+\section{TBD 1}
 
-\begin{frame}{模板基调：清爽、学术、易读}
-  \vspace{-1mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.52\textwidth}
-      \begin{block}{适用场景}
-        \small
-        \begin{itemize}
-          \item 学术会议报告、论文答辩、课题组组会
-          \item 课程教学、项目中期检查、研究计划汇报
-          \item 需要统一创智学院视觉风格的内部材料
-        \end{itemize}
-      \end{block}
-
-      \vspace{2mm}
-      \takeaway{建议每页只表达一个主结论，用图、表或流程图支撑该结论。}
-    \end{column}
-    \begin{column}{0.44\textwidth}
-      \begin{colorblock}{maincolor}{页面元素}
-        \small
-        \begin{itemize}
-          \item 顶部横向 Logo
-          \item 学院蓝主色
-          \item 自动章节目录页
-          \item 可配置页脚信息
-        \end{itemize}
-      \end{colorblock}
-    \end{column}
-  \end{columns}
-
-  \vspace{3mm}
-  \centering
-  \tagbox{maincolor}{SII BLUE}
-  \hspace{1mm}
-  \tagbox{siiaccent}{CLEAN LAYOUT}
-  \hspace{1mm}
-  \tagbox{siigreen}{ACADEMIC TALK}
+\begin{frame}
+  TBD 1
 \end{frame}
 
-\begin{frame}{结构示例：从问题到结论}
-  \vspace{-1mm}
-  \centering
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    \node[siiflowbox,minimum width=1.75cm] (problem) at (0.8,2.7)
-      {研究\\问题};
-    \node[siiflowbox,minimum width=1.75cm] (idea) at (3.3,2.7)
-      {核心\\想法};
-    \node[siiaccentbox,minimum width=1.75cm] (method) at (5.8,2.7)
-      {方法\\设计};
-    \node[siiflowbox,minimum width=1.75cm] (result) at (8.3,2.7)
-      {实验\\结果};
-    \node[siiflowbox,minimum width=1.75cm] (take) at (10.8,2.7)
-      {结论\\影响};
+\section{TBD 2}
 
-    \draw[siiflowarrow] (problem) -- (idea);
-    \draw[siiflowarrow] (idea) -- (method);
-    \draw[siiflowarrow] (method) -- (result);
-    \draw[siiflowarrow] (result) -- (take);
-
-    \node[anchor=north,align=center,font=\tiny,text=darkgray]
-      at (0.8,2.05) {为什么重要};
-    \node[anchor=north,align=center,font=\tiny,text=darkgray]
-      at (3.3,2.05) {一句话概括};
-    \node[anchor=north,align=center,font=\tiny,text=darkgray]
-      at (5.8,2.05) {模块与机制};
-    \node[anchor=north,align=center,font=\tiny,text=darkgray]
-      at (8.3,2.05) {定量与定性};
-    \node[anchor=north,align=center,font=\tiny,text=darkgray]
-      at (10.8,2.05) {带走信息};
-  \end{tikzpicture}
-
-  \vspace{7mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{maincolor}{1. 背景}
-        \scriptsize 说明已有方法、核心缺口和任务定义。
-      \end{colorblock}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{siiaccent}{2. 方法}
-        \scriptsize 用流程图解释输入、模块、训练与推理。
-      \end{colorblock}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{siigreen}{3. 结果}
-        \scriptsize 用表格、曲线和案例支撑最终结论。
-      \end{colorblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\section{常用页面}
-
-\begin{frame}{结果页：表格和重点数字}
-  \vspace{-1mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      {\color{maincolor}\small\bfseries Benchmark results}
-
-      \vspace{1mm}
-      \centering
-      \renewcommand{\arraystretch}{1.12}
-      \setlength{\tabcolsep}{5pt}
-      \small
-      \begin{tabular}{lccc}
-        \toprule
-        \textbf{Method} & \textbf{Set A} & \textbf{Set B} & \textbf{Avg.} \\
-        \midrule
-        Baseline & 71.2 & 68.4 & 69.8 \\
-        Strong baseline & 74.5 & 70.1 & 72.3 \\
-        \rowcolor{siilightblue}
-        \textbf{Proposed} & \textbf{78.6} & \textbf{73.9} & \textbf{76.3} \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.39\textwidth}
-      \begin{colorblock}{maincolor}{Accuracy}
-        \centering
-        \fontsize{24}{27}\selectfont\bfseries +4.0\\[-1mm]
-        \scriptsize average points
-      \end{colorblock}
-
-      \vspace{2mm}
-      \begin{colorblock}{siigreen}{Efficiency}
-        \centering
-        \fontsize{24}{27}\selectfont\bfseries 2.3$\times$\\[-1mm]
-        \scriptsize faster inference
-      \end{colorblock}
-    \end{column}
-  \end{columns}
-
-  \vspace{4mm}
-  \takeaway{把最重要的数字放大，表格保留支撑细节，页底一句话给出结论。}
-\end{frame}
-
-\begin{frame}{公式页：定义清楚、符号统一}
-  \begin{block}{目标函数}
-    \[
-      \mathcal{L}(\theta)
-      = \mathcal{L}_{\mathrm{task}}(\theta)
-      + \lambda \mathcal{L}_{\mathrm{reg}}(\theta)
-    \]
-  \end{block}
-
-  \vspace{2mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{colorblock}{maincolor}{Task loss}
-        \scriptsize 直接优化任务目标，例如分类、生成或排序损失。
-      \end{colorblock}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{colorblock}{siiaccent}{Regularization}
-        \scriptsize 控制模型复杂度，提升泛化能力或训练稳定性。
-      \end{colorblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}[fragile]{代码页：最小使用方式}
-  \begin{block}{LaTeX preamble}
-    \verb|\documentclass{beamer}|\\
-    \verb|\usepackage{xeCJK}|\\
-    \verb|\usetheme{sii}|\\
-    \verb|\titlebackground{assets/sii-background}|\\
-    \verb|\footlinecolor{maincolor}|\\
-    \verb|\title{报告标题}|\\
-    \verb|\author{报告人姓名}|
-  \end{block}
-
-  \vspace{2mm}
-  \begin{alertblock}{编译建议}
-    \small 中文内容建议使用 XeLaTeX，命令为 \verb|latexmk -xelatex sii-beamer.tex|。
-  \end{alertblock}
-\end{frame}
-
-\section{结束页}
-
-\begin{frame}{总结}
-  \vspace{-1mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{maincolor}{统一}
-        \scriptsize Logo、主色、目录页和页脚保持一致的学院视觉形象。
-      \end{colorblock}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{siiaccent}{清晰}
-        \scriptsize 标题、图表、重点数字和 takeaway 区域层级明确。
-      \end{colorblock}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{colorblock}{siigreen}{可复用}
-        \scriptsize 流程图样式、标签、色块和目录页可直接复制到新报告。
-      \end{colorblock}
-    \end{column}
-  \end{columns}
-
-  \vspace{8mm}
-  \centering
-  {\Large\color{maincolor}\bfseries 用少量稳定组件，搭建整洁的学术报告。}
+\begin{frame}
+  TBD 2
 \end{frame}
 
 \backmatter

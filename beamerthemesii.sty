@@ -42,7 +42,7 @@
 \newcommand{\footlinepayoff}[1]{\renewcommand{\@footlinepayoff}{#1}}
 % Define footline content
 \setbeamertemplate{footline}{%
-  \begin{beamercolorbox}[wd=\textwidth,ht=5mm,dp=3mm,rightskip=1cm,leftskip=1cm]{footline}
+  \begin{beamercolorbox}[wd=\textwidth,ht=4mm,dp=2.5mm,rightskip=1cm,leftskip=1cm]{footline}
   \insertframenumber/\inserttotalframenumber
   \ifstrempty{\@footlinepayoff}{}{%
     \usebeamerfont{footline}\hfill\@footlinepayoff
@@ -187,36 +187,36 @@
 \newcommand{\IDnumber}[1]{\def\@IDnumber{#1}}
 
 % Define the title page
+\tikzset{sii title/.style={text=maincolor,font=\fontsize{23}{27}\selectfont\bfseries}}
 \setbeamertemplate{title page}{%
   \begin{tikzpicture}[remember picture,overlay]
-    \node[anchor=west,text=maincolor,align=left,
-      text width=0.72\paperwidth,
-      font=\fontsize{23}{27}\selectfont\bfseries]
-      at ([xshift=10mm,yshift=12mm]current page.west)
+    \coordinate (titletextorigin) at ([xshift=4mm]current page.west);
+    \node[sii title,anchor=west,align=left,text width=0.72\paperwidth]
+      at ([yshift=12mm]titletextorigin)
       {\inserttitle};
 
     \node[anchor=west,text=maincolor!76,align=left,
-      text width=0.66\paperwidth,
+      text width=0.72\paperwidth,
       font=\fontsize{13}{16}\selectfont\bfseries]
-      at ([xshift=10mm,yshift=0mm]current page.west)
+      at ([yshift=0mm]titletextorigin)
       {\insertsubtitle};
 
     \node[anchor=west,text=siired,align=left,
       text width=0.66\paperwidth,
       font=\fontsize{10}{12}\selectfont\bfseries]
-      at ([xshift=10mm,yshift=-11mm]current page.west)
+      at ([yshift=-11mm]titletextorigin)
       {\@courseLabel};
 
     \node[anchor=west,text=black,align=left,
       text width=0.66\paperwidth,
       font=\fontsize{9}{11}\selectfont]
-      at ([xshift=10mm,yshift=-24mm]current page.west)
+      at ([yshift=-24mm]titletextorigin)
       {\textbf{\insertauthor}\ifdefempty{\@IDnumber}{}{\enspace(\@IDnumber)}};
 
     \node[anchor=west,text=black!72,align=left,
       text width=0.66\paperwidth,
       font=\fontsize{8}{10}\selectfont]
-      at ([xshift=10mm,yshift=-29mm]current page.west)
+      at ([yshift=-29mm]titletextorigin)
       {\insertdate};
   \end{tikzpicture}%
 }
@@ -326,19 +326,13 @@
 % Define backmatter
 \newcommand{\backmatter}[1][]{
 \begingroup
-  \themecolor{main}
-  \begin{frame}[c]
-    \centering
-    \begin{minipage}{\textwidth}
-      \usebeamercolor[fg]{normal text}
-      \centering
-      \ifstrequal{#1}{notitle}{}{
-        \Huge \inserttitle
-        \vspace{5mm}
-      }
-      \Large \textsl{\\谢谢！}
-    \end{minipage}
-  \end{frame}
+  \setbeamertemplate{title page}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[text=maincolor,font=\rmfamily\mdseries\fontsize{23}{27}\selectfont]
+        at (current page.center) {谢\enspace 谢};
+    \end{tikzpicture}%
+  }
+  \maketitle
 \endgroup
 }
 
@@ -377,7 +371,7 @@
   \hspace{0.75em}{\color{maincolor!42}\inserttocsection}\par\vspace{0.7em}%
 }
 
-\newcommand{\SiiTocPage}[2][]{%
+\newcommand{\SiiTocPage}[1][]{%
   \begingroup
   \setbeamertemplate{headline}{}
   \setbeamertemplate{background}{\SiiTocBackground}
@@ -388,12 +382,10 @@
     \includegraphics[width=0.22\paperwidth]{assets/SIIlogo_blue}
 
     \vspace{0.45cm}
+    % Match the top-aligned frame's stretch below the contents block.
+    \vfill
     \begin{minipage}{0.64\textwidth}
       {\color{maincolor}\fontsize{23}{27}\selectfont\bfseries 目录}
-
-      \vspace{0.05cm}
-      {\color{maincolor!62}\small
-        \ifstrempty{#2}{演示内容概览}{当前章节：#2}}
 
       \vspace{0.14cm}
       {\color{maincolor}\rule{0.56\textwidth}{1.1pt}}
@@ -405,11 +397,11 @@
   \endgroup
 }
 
-\newcommand{\overviewpage}{\SiiTocPage{}}
+\newcommand{\overviewpage}{\SiiTocPage}
 
 \AtBeginSection[]
 {
-  \SiiTocPage[currentsection]{\insertsection}
+  \SiiTocPage[currentsection]
 }
 
 % automate subtitle of each frame
